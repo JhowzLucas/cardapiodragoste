@@ -1,0 +1,157 @@
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F7EFEA,#2A0C16);
+  --ink:light-dark(#4A1A26,#F3DDD3);
+  --muted:light-dark(#7E5560,#CDAFA6);
+  --brand:light-dark(#BC274A,#F08AA2);
+  --blush:light-dark(#ECCFC3,#4A1A28);
+  --line:light-dark(#E2CDC3,#4D2230);
+  --card:light-dark(#FFFFFF,#3A1320);
+  --card2:light-dark(#FDF6F2,#331019);
+  --band:#BC274A;
+  --band-ink:#F6DCD1;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Montserrat",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.05}
+
+/* Header */
+.top{position:relative;z-index:1;filter:drop-shadow(0 10px 10px rgba(90,20,40,.28)) drop-shadow(0 2px 3px rgba(90,20,40,.18))}
+.hero{background:var(--band);color:var(--band-ink);text-align:center;padding:24px 20px 26px;position:relative;margin-bottom:18px}
+.hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:19px;
+  background:radial-gradient(circle 18px at 50% 1px,var(--band) 97%,#0000) 50% 0/36px 19px repeat-x}
+.hero img{width:clamp(110px,28vw,150px);height:auto;display:block;margin:0 auto}
+.hero h1{font-size:clamp(30px,6vw,42px);font-weight:700;margin-top:14px}
+.hero p{margin:6px auto 0;max-width:30em;font-size:15px;opacity:.9}
+.spark{position:absolute;fill:var(--band-ink);opacity:.55}
+
+/* Lista */
+main{max-width:900px;margin:0 auto;padding:44px 48px 24px}
+#products{list-style:none;margin:0;padding:0;display:grid;gap:40px}
+
+/* Card: foto | (pílula + aba). Itens pares espelham via direction:rtl */
+.product-card{--img:180px;display:grid;grid-template-columns:var(--img) minmax(0,1fr);align-items:start}
+.product-card:nth-child(even){direction:rtl}
+.product-card :is(h2,p,span,ul,.accordion-inner){direction:ltr;unicode-bidi:isolate}
+.product-card:nth-child(even) :is(h2,p,.accordion-inner){text-align:right}
+
+.product-image{position:relative;z-index:3;width:var(--img);aspect-ratio:1/1;border-radius:50%;object-fit:cover;
+  border:5px solid var(--card);outline:2px solid var(--brand);outline-offset:-1px;
+  box-shadow:0 14px 30px rgba(90,20,40,.22),0 3px 8px rgba(90,20,40,.12)}
+.placeholder{display:grid;place-items:center;background:var(--blush);color:var(--brand);
+  font-size:13px;font-weight:600;text-align:center;line-height:1.3}
+
+.product-body{margin-inline-start:calc(var(--img) * -.5);padding-top:calc(var(--img) * .12)}
+.pill{position:relative;z-index:2;background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1.5px solid var(--brand);border-radius:50px;
+  padding-block:16px;padding-inline:calc(var(--img) * .5 + 22px) 30px;
+  box-shadow:0 12px 26px rgba(90,20,40,.16),0 2px 6px rgba(90,20,40,.08)}
+.pill h2{font-size:clamp(21px,3.6vw,30px);font-weight:700;color:var(--ink)}
+.weight{margin:4px 0 0;color:var(--muted);font-size:14px}
+.price{margin:6px 0 0;font-size:19px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+
+.tab{position:relative;z-index:1;margin-top:-22px;padding-top:22px;
+  margin-inline:calc(var(--img) * .5 - 6px) 28px;
+  background:var(--card2);border:1.5px solid color-mix(in srgb,var(--brand) 55%,transparent);border-top:0;
+  border-radius:0 0 40px 40px;
+  box-shadow:0 10px 20px rgba(90,20,40,.10)}
+.tab::before{content:"";position:absolute;inset:20px 0 auto;height:16px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(90,20,40,.34),rgba(90,20,40,.10) 40%,rgba(90,20,40,0));filter:blur(1.5px);
+  -webkit-mask:linear-gradient(90deg,#0000,#000 56px,#000 calc(100% - 56px),#0000);
+          mask:linear-gradient(90deg,#0000,#000 56px,#000 calc(100% - 56px),#0000)}
+.toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 22px;border:0;background:none;
+  color:var(--muted);opacity:.6;font:500 12px "Montserrat",system-ui,sans-serif;cursor:pointer;border-radius:0 0 40px 40px}
+.toggle:hover,.toggle:focus-visible{color:var(--brand);opacity:1}
+.toggle:focus-visible{outline:2px solid var(--brand);outline-offset:-4px}
+.toggle svg{width:10px;height:7px;flex:none;transition:transform 300ms ease}
+.toggle[aria-expanded=true]{color:var(--brand);opacity:.85}
+.toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+
+.accordion-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms ease}
+.accordion-content.open{grid-template-rows:1fr}
+.accordion-inner{overflow:hidden;padding-inline:22px;font-size:15px}
+.accordion-inner ul{list-style:none;margin:0;padding:0 0 16px}
+.accordion-inner li{padding:3px 0}
+.accordion-inner p{margin:0;padding-bottom:16px}
+.soon{color:var(--muted);font-style:italic}
+
+/* Rodapé */
+footer{background:var(--band);color:var(--band-ink);text-align:center;padding:48px 20px 32px;margin-top:32px;position:relative}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:18px;pointer-events:none;
+  background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(60,8,24,.6),rgba(60,8,24,.18) 45%,rgba(60,8,24,0) 100%)}
+footer h2{font-size:clamp(28px,5vw,36px)}
+footer p{margin:8px 0}
+footer a{color:inherit}
+footer .soon{color:inherit;opacity:.8}
+.cta{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;padding:14px 26px;border-radius:999px;background:var(--band-ink);color:var(--band);font-weight:600;text-decoration:none}
+.cta:focus-visible{outline:2px solid var(--band-ink);outline-offset:3px}
+.cta svg{width:22px;height:22px;flex:none}
+.phone{font-size:15px;opacity:.85}
+.insta{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:36px;font-size:13px;text-decoration:none;opacity:.8}
+.insta:hover,.insta:focus-visible{opacity:1;text-decoration:underline}
+.insta svg{width:16px;height:16px;flex:none}
+#contact{display:flex;flex-direction:column;align-items:center}
+.fine{font-size:13px;opacity:.75;margin-top:8px}
+
+@media (max-width:600px){
+  main{padding:32px 16px 16px}
+  #products{gap:30px}
+  .product-card{--img:118px}
+  .pill{padding-block:12px;padding-inline:calc(var(--img) * .5 + 14px) 18px}
+  .price{font-size:17px}
+  .tab{margin-inline:calc(var(--img) * .5 - 6px) 16px}
+  .toggle,.accordion-inner{padding-inline:16px}
+  .toggle{font-size:11.5px;min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .accordion-content,.toggle svg{transition:none}
+}
+
+/* ---------- Animações e interações ---------- */
+/* Botão WhatsApp */
+.cta{transition:background-color 250ms ease,color 250ms ease,transform 250ms ease,box-shadow 250ms ease;box-shadow:0 6px 16px rgba(60,8,24,.25)}
+.cta:hover,.cta:focus-visible{background:#fff;color:#7A1230;transform:translateY(-3px);box-shadow:0 12px 24px rgba(60,8,24,.35)}
+.cta:active{transform:translateY(0) scale(.97);box-shadow:0 4px 10px rgba(60,8,24,.3)}
+.cta svg{transition:transform 350ms ease}
+.cta:hover svg{transform:rotate(-12deg) scale(1.12)}
+
+/* Instagram */
+.insta{transition:opacity 200ms ease,color 200ms ease}
+.insta:hover,.insta:focus-visible{color:#fff}
+.insta svg{transition:transform 300ms ease}
+.insta:hover svg{transform:scale(1.2) rotate(8deg)}
+
+/* Cards dos produtos */
+.pill{transition:transform 300ms ease,box-shadow 300ms ease}
+.product-card:hover .pill{transform:translateY(-2px);box-shadow:0 18px 32px rgba(90,20,40,.20),0 3px 8px rgba(90,20,40,.10)}
+.product-image{transition:transform 400ms cubic-bezier(.2,.8,.3,1.3),box-shadow 400ms ease}
+.product-card:hover .product-image{transform:scale(1.05) rotate(-3deg);box-shadow:0 20px 36px rgba(90,20,40,.28),0 4px 10px rgba(90,20,40,.14)}
+.product-card:nth-child(even):hover .product-image{transform:scale(1.05) rotate(3deg)}
+.toggle span{background:linear-gradient(currentColor 0 0) 0 100%/0 1px no-repeat;transition:background-size 250ms ease}
+.toggle:hover span{background-size:100% 1px}
+
+/* Entrada dos cards ao rolar (só com JS ativo) */
+.reveal .product-card{opacity:0;transform:translateX(-60px);transition:opacity 900ms ease,transform 900ms cubic-bezier(.2,.7,.2,1)}
+.reveal .product-card:nth-child(even){transform:translateX(60px)}
+.reveal .product-card.in{opacity:1;transform:none}
+.reveal .product-card .product-image{opacity:0;scale:.8;transition:opacity 700ms ease 300ms,scale 700ms cubic-bezier(.2,.8,.3,1.2) 300ms,transform 400ms cubic-bezier(.2,.8,.3,1.3),box-shadow 400ms ease}
+.reveal .product-card.in .product-image{opacity:1;scale:1}
+
+/* Cabeçalho: logo flutuando e brilhos piscando */
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.15;transform:scale(.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.hero img{animation:float 5s ease-in-out infinite}
+.spark{animation:twinkle 3s ease-in-out infinite}
+.spark:nth-of-type(2){animation-delay:.8s}
+.spark:nth-of-type(3){animation-delay:1.6s}
+.spark:nth-of-type(4){animation-delay:2.3s}
+.hero h1{animation:rise 700ms ease both 150ms}
+.hero p{animation:rise 700ms ease both 350ms}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal .product-card,.reveal .product-card .product-image{opacity:1;transform:none;scale:1}
+}
