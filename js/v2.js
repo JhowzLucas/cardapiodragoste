@@ -52,11 +52,14 @@
     panel.inert = !open;
   };
   menu.addEventListener("click", e => {
-    const btn = e.target.closest(".more");
+    // com a descrição aberta, clicar em qualquer ponto da faixa menor fecha
+    const btn = e.target.closest(".more") || e.target.closest(".tab")?.querySelector('.more[aria-expanded="true"]');
     if (!btn) return;
     const open = btn.getAttribute("aria-expanded") !== "true";
     menu.querySelectorAll('.more[aria-expanded="true"]').forEach(b => b !== btn && setOpen(b, false));
     setOpen(btn, open);
+    if (open) btn.setAttribute("aria-label", "Fechar detalhes de " + btn.closest("[data-card]").querySelector("[data-name]").textContent);
+    else btn.removeAttribute("aria-label");
   });
 
   initZoom(menu);

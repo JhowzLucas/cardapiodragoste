@@ -119,3 +119,8 @@ footer p{margin:8px 0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal .row{opacity:1;transform:none}
 }
+
+/* Aberto: o "Ver detalhes" some e a faixa menor mostra só a descrição */
+.more[aria-expanded=true]{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tab:has(.more[aria-expanded=true]){cursor:pointer}
+.acc.open .acc-inner > *{margin:0;padding:12px 0 16px}
