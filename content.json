@@ -57,7 +57,7 @@
     {
       "id": 7,
       "name": "Guirlanda Kinder Bueno",
-      "weight": "",
+      "weight": "Peso médio: 1,8 kg",
       "price": 159,
       "image": "assets/products/guirlanda-kinder.jpg",
       "description": "Base de brownie triplo chocolate, brigadeiro de leite ninho, Nutella, pedaços de Kinder Bueno White, brigadeiros boleados, morangos e laço decorativo."
@@ -65,7 +65,7 @@
     {
       "id": 5,
       "name": "Bombom de uva na taça de acrílico",
-      "weight": "",
+      "weight": "Peso médio: 1,9 kg",
       "price": 150,
       "image": "assets/products/bombom-uva.jpg",
       "description": "Brigadeiro Galak, brigadeiro de leite ninho, uva Thompson, brigadeiro gourmet e granulé."
@@ -73,7 +73,7 @@
     {
       "id": 6,
       "name": "Bombom de morango na taça de acrílico",
-      "weight": "",
+      "weight": "Peso médio: 1,9 kg",
       "price": 160,
       "image": "assets/products/bombom-morango.jpg",
       "description": "Morangos, brigadeiro de leite ninho aerado, brigadeiro gourmet, pedaços de brownie e geleia artesanal de morango."
@@ -81,7 +81,7 @@
     {
       "id": 8,
       "name": "Pão de mel",
-      "weight": "",
+      "weight": "Peso médio: 110 g",
       "price": 13,
       "image": "assets/products/pao-de-mel.jpg",
       "description": "Pão de mel recheado com brigadeiro de doce de leite finalizado com decoração dourada. Acompanha caixinha presenteável."
