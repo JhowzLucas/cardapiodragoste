@@ -27,32 +27,25 @@
       "name": "Bolo de Strogonoff de Nozes",
       "weight": "Peso médio: 2,5 kg",
       "price": 182.5,
-      "image": "assets/products/bolo-nozes.jpg",
-      "description": "Massa chiffon, strogonoff de nozes, brigadeiro Galak e cobertura de chantininho de doce de leite e granulé branco.",
-      "gallery": [
-        "assets/products/bolo-nozes-1.jpg"
-      ]
+      "image": "assets/products/bolo-nozes-1.jpg",
+      "description": "Massa chiffon, strogonoff de nozes, brigadeiro Galak e cobertura de chantininho de doce de leite e granulé branco."
     },
     {
       "id": 2,
       "name": "Bolo Morango Trufado",
       "weight": "Peso médio: 2,5 kg",
       "price": 170,
-      "image": "assets/products/bolo-morango.jpg",
-      "description": "Massa chiffon, brigadeiro branco aerado, morangos e creme belga. Cobertura de chantininho, morangos e docinhos de leite ninho.",
-      "gallery": [
-        "assets/products/bolo-morango-1.jpg"
-      ]
+      "image": "assets/products/bolo-morango-1.jpg",
+      "description": "Massa chiffon, brigadeiro branco aerado, morangos e creme belga. Cobertura de chantininho, morangos e docinhos de leite ninho."
     },
     {
       "id": 3,
       "name": "Bolo Maracujá Black",
       "weight": "Peso médio: 2,8 kg",
       "price": 219.5,
-      "image": "assets/products/bolo-maracuja.jpg",
+      "image": "assets/products/bolo-maracuja-1.jpg",
       "description": "Massa black, brigadeiro de maracujá in natura, brigadeiro gourmet. Decorado com brigadeiro, granulé e brigadeiros boleados.",
       "gallery": [
-        "assets/products/bolo-maracuja-1.jpg",
         "assets/products/bolo-maracuja-2.jpg"
       ]
     },
@@ -69,10 +62,9 @@
       "name": "Guirlanda Kinder Bueno",
       "weight": "Peso médio: 1,8 kg",
       "price": 159,
-      "image": "assets/products/guirlanda-kinder.jpg",
+      "image": "assets/products/guirlanda-kinder-1.jpg",
       "description": "Base de brownie triplo chocolate, brigadeiro de leite ninho, Nutella, pedaços de Kinder Bueno White, brigadeiros boleados, morangos e laço decorativo.",
       "gallery": [
-        "assets/products/guirlanda-kinder-1.jpg",
         "assets/products/guirlanda-kinder-2.jpg",
         "assets/products/guirlanda-kinder-3.jpg",
         "assets/products/guirlanda-kinder-4.jpg"
@@ -83,22 +75,16 @@
       "name": "Bombom de uva na taça de acrílico",
       "weight": "Peso médio: 1,9 kg",
       "price": 150,
-      "image": "assets/products/bombom-uva.jpg",
-      "description": "Brigadeiro Galak, brigadeiro de leite ninho, uva Thompson, brigadeiro gourmet e granulé.",
-      "gallery": [
-        "assets/products/bombom-uva-1.jpg"
-      ]
+      "image": "assets/products/bombom-uva-1.jpg",
+      "description": "Brigadeiro Galak, brigadeiro de leite ninho, uva Thompson, brigadeiro gourmet e granulé."
     },
     {
       "id": 6,
       "name": "Bombom de morango na taça de acrílico",
       "weight": "Peso médio: 1,9 kg",
       "price": 160,
-      "image": "assets/products/bombom-morango.jpg",
-      "description": "Morangos, brigadeiro de leite ninho aerado, brigadeiro gourmet, pedaços de brownie e geleia artesanal de morango.",
-      "gallery": [
-        "assets/products/bombom-morango-1.jpg"
-      ]
+      "image": "assets/products/bombom-morango-1.jpg",
+      "description": "Morangos, brigadeiro de leite ninho aerado, brigadeiro gourmet, pedaços de brownie e geleia artesanal de morango."
     },
     {
       "id": 8,
