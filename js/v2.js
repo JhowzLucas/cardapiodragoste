@@ -3,9 +3,9 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const star = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.6 5.5 4.5 9.4 10 10-5.5.6-9.4 4.5-10 10-.6-5.5-4.5-9.4-10-10C5.5 9.4 9.4 5.5 10 0z"/></svg>`;
 
-  const photo = p => p.image
+  const photo = p => `<span class="shot"><span class="frame">${p.image
     ? `<img class="product-image" src="${esc(p.image)}" alt="${esc(p.name)} — Dragoste Confeitaria" loading="lazy" tabindex="0" role="button" aria-label="Ampliar foto de ${esc(p.name)}">`
-    : `<div class="product-image placeholder" role="img" aria-label="Foto de ${esc(p.name)} em breve"><span>Foto<br>em breve</span></div>`;
+    : `<div class="product-image placeholder" role="img" aria-label="Foto de ${esc(p.name)} em breve"><span>Foto<br>em breve</span></div>`}</span></span>`;
 
   const details = p => p.description.length
     ? `<ul class="flavors">${p.description.map(d => `<li>${esc(d)}</li>`).join("")}</ul>`

@@ -27,11 +27,16 @@ main{padding:30px 0 8px}
 .row{--img:128px;position:relative;display:flex;align-items:flex-start;padding:10px 0}
 .row:nth-child(even){flex-direction:row-reverse}
 
-.product-image{position:absolute;z-index:2;top:0;left:14px;width:var(--img);aspect-ratio:1/1;border-radius:28%;object-fit:cover;
-  border:4px solid var(--beige-light);box-shadow:0 12px 26px rgba(40,4,16,.45);transition:transform 400ms cubic-bezier(.2,.8,.3,1.3)}
-.row:nth-child(even) .product-image{left:auto;right:14px}
-.row:hover img.product-image{transform:scale(1.05) rotate(-3deg)}
-.row:nth-child(even):hover img.product-image{transform:scale(1.05) rotate(3deg)}
+/* Foto em forma de selo ondulado, com borda clara e sombra seguindo as ondas */
+.shot{position:absolute;z-index:2;top:-6px;left:8px;width:calc(var(--img) + 12px);aspect-ratio:1/1;
+  filter:drop-shadow(0 12px 14px rgba(40,4,16,.42));transition:transform 400ms cubic-bezier(.2,.8,.3,1.3)}
+.row:nth-child(even) .shot{left:auto;right:8px}
+.row:hover .shot{transform:scale(1.05) rotate(-4deg)}
+.row:nth-child(even):hover .shot{transform:scale(1.05) rotate(4deg)}
+.frame{display:block;width:100%;height:100%;padding:6px;background:var(--beige-light);
+  -webkit-mask:url(../assets/selo.svg) center/100% 100% no-repeat;mask:url(../assets/selo.svg) center/100% 100% no-repeat}
+.product-image{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;
+  -webkit-mask:url(../assets/selo.svg) center/100% 100% no-repeat;mask:url(../assets/selo.svg) center/100% 100% no-repeat}
 .placeholder{display:grid;place-items:center;background:#F3D3C6;color:var(--red);font-size:12px;font-weight:700;text-align:center;line-height:1.3}
 
 .ribbon{position:relative;flex:1;min-height:calc(var(--img) * .8);margin:calc(var(--img) * .12) 18px 0 calc(var(--img) * .55 + 14px);
