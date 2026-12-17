@@ -6,8 +6,14 @@ img.product-image:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .lightbox[hidden]{display:none}
 .lightbox.open{background:rgba(42,8,20,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .lightbox figure{margin:0;display:grid;gap:16px;justify-items:center}
-.lightbox img{display:block;width:min(86vw,68vh,560px);aspect-ratio:1/1;object-fit:cover;border-radius:28px;
+.lb-stage{position:relative;width:min(86vw,68vh,560px);aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#fff;
   border:5px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.45);cursor:zoom-out;will-change:transform}
+.lb-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 900ms ease}
+.lb-stage img.on{opacity:1}
+.lb-dots{display:flex;gap:8px;min-height:8px;opacity:0;transition:opacity 300ms ease}
+.lightbox.open .lb-dots{opacity:1;transition-delay:250ms}
+.lb-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background 400ms ease,transform 400ms ease}
+.lb-dots i.on{background:#fff;transform:scale(1.25)}
 .lightbox figcaption{text-align:center;color:#F6DCD1;opacity:0;transform:translateY(10px);transition:opacity 300ms ease,transform 300ms ease}
 .lightbox.open figcaption{opacity:1;transform:none;transition-delay:250ms}
 .lightbox figcaption strong{display:block;font:700 clamp(24px,4vw,32px)/1.1 var(--ft)}

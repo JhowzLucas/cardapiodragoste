@@ -13,7 +13,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const photo = p => p.image
-    ? `<img class="product-image" src="${esc(p.image)}" alt="${esc(p.name)} — Dragoste Confeitaria" loading="lazy" tabindex="0" role="button" aria-label="Ampliar foto de ${esc(p.name)}">`
+    ? `<img class="product-image" src="${esc(p.image)}" data-gallery="${esc((p.gallery || []).join("|"))}" alt="${esc(p.name)} — Dragoste Confeitaria" loading="lazy" tabindex="0" role="button" aria-label="Ampliar foto de ${esc(p.name)}">`
     : `<div class="product-image placeholder" role="img" aria-label="Foto de ${esc(p.name)} em breve"><span>Foto<br>em breve</span></div>`;
 
   const details = p => !p.description?.length ? `<p class="soon">Descrição em breve.</p>`

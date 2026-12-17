@@ -67,7 +67,7 @@
       <div class="prod" data-i="${i}">
         <div class="photo">
           ${p.image ? `<img class="pic" src="${esc(images.get(p.image) || p.image)}" alt="">` : `<div class="pic">Sem foto</div>`}
-          <label>${p.image ? "Trocar foto" : "Enviar foto"}<input type="file" accept="image/*" data-act="photo"></label>
+          <label>${p.image ? "Trocar capa" : "Enviar foto"}<input type="file" accept="image/*" data-act="photo"></label>
         </div>
         <div class="fields">
           <label>Nome<input data-p="name" value="${esc(p.name)}" maxlength="120"></label>
@@ -76,6 +76,13 @@
             <label>Preço (R$)<input data-p="price" value="${esc(brlIn(p.price))}" inputmode="decimal"></label>
           </div>
           <label>Descrição<textarea data-p="description" rows="3" maxlength="1500">${esc(typeof p.description === "string" ? p.description : (p.description || []).join(", "))}</textarea></label>
+          <div class="gallery">
+            <span class="glabel">Mais fotos <small>(aparecem em sequência ao ampliar a foto)</small></span>
+            <div class="thumbs">
+              ${(p.gallery || []).map((g, j) => `<span class="thumb"><img src="${esc(images.get(g) || g)}" alt=""><button type="button" data-act="gdel" data-j="${j}" aria-label="Remover esta foto">×</button></span>`).join("")}
+              <label class="thumb add" title="Adicionar fotos">+<input type="file" accept="image/*" multiple data-act="gadd"></label>
+            </div>
+          </div>
           <div class="tools">
             <button class="icon" type="button" data-act="up" ${i === 0 ? "disabled" : ""}>↑ Subir</button>
             <button class="icon" type="button" data-act="down" ${i === list.length - 1 ? "disabled" : ""}>↓ Descer</button>
@@ -101,6 +108,7 @@
     if (b.dataset.act === "up") [L[i - 1], L[i]] = [L[i], L[i - 1]];
     if (b.dataset.act === "down") [L[i + 1], L[i]] = [L[i], L[i + 1]];
     if (b.dataset.act === "nophoto") L[i].image = null;
+    if (b.dataset.act === "gdel") L[i].gallery.splice(+b.dataset.j, 1);
     if (b.dataset.act === "del") {
       if (!b.dataset.confirm) { b.dataset.confirm = "1"; b.textContent = "Clique de novo para excluir"; return; }
       L.splice(i, 1);
@@ -109,6 +117,19 @@
   });
 
   $("#products").addEventListener("change", async e => {
+    const g = e.target.closest('input[data-act="gadd"]');
+    if (g && g.files.length) {
+      const p = data.products[+g.closest(".prod").dataset.i];
+      p.gallery = p.gallery || [];
+      for (const f of [...g.files].slice(0, 10 - p.gallery.length)) {
+        try {
+          const url = await squareJpeg(f, 800);
+          const path = `assets/products/${slug(p.name)}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.jpg`;
+          images.set(path, url); p.gallery.push(path);
+        } catch { setMsg("Não consegui ler uma das imagens.", "err"); }
+      }
+      renderProducts(); markDirty(); return;
+    }
     const inp = e.target.closest('input[data-act="photo"]'); if (!inp || !inp.files[0]) return;
     const p = data.products[+inp.closest(".prod").dataset.i];
     try {
@@ -152,7 +173,7 @@
     if (document.querySelector("#editor :invalid")) { setMsg("Confira os campos marcados (ex.: preço).", "err"); return; }
     const content = JSON.parse(JSON.stringify(data));
     content.products.forEach(p => { p.weight = (p.weight || "").trim(); p.description = (p.description || "").trim(); p.name = p.name.trim(); });
-    const used = new Set(content.products.map(p => p.image));
+    const used = new Set(content.products.flatMap(p => [p.image, ...(p.gallery || [])]));
     const imgs = [...images].filter(([path]) => used.has(path) && !sent.has(path)).map(([path, url]) => ({ path, data: url }));
     $("#save").disabled = true; setMsg("Salvando…");
     try {

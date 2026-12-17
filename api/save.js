@@ -25,6 +25,7 @@ function validate(c) {
     if (p.weight && !str(p.weight, 60)) return `Peso inválido em "${p.name}".`;
     if (p.description && !str(p.description, 1500)) return `Descrição muito longa em "${p.name}".`;
     if (p.image !== null && p.image !== undefined && !IMG_PATH.test(p.image)) return `Foto inválida em "${p.name}".`;
+    if (p.gallery !== undefined && (!Array.isArray(p.gallery) || p.gallery.length > 10 || p.gallery.some(g => !IMG_PATH.test(g)))) return `Fotos extras inválidas em "${p.name}".`;
     if (!Number.isInteger(p.id)) return "Produto sem id.";
   }
   return null;
