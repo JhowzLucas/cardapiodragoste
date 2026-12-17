@@ -43,7 +43,7 @@ main{padding:30px 0 8px}
 .row:nth-child(even) .body{margin:calc(var(--img) * .12) calc(var(--img) * .55 + 14px) 0 18px}
 .ribbon{position:relative;z-index:1;min-height:calc(var(--img) * .62);display:flex;flex-direction:column;justify-content:center;
   padding:12px 30px 12px calc(var(--img) * .5 + 16px);color:var(--wine);
-  border-radius:16px 70px 16px 16px;
+  border-radius:12px 40px 12px 12px;
   background:var(--beige-light);
   box-shadow:0 10px 22px rgba(40,4,16,.35)}
 .row:nth-child(even) .ribbon{padding:12px calc(var(--img) * .5 + 16px) 12px 30px;text-align:right;
