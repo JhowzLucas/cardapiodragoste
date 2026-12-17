@@ -101,6 +101,7 @@ footer .soon{color:inherit;opacity:.8}
   .product-card{--img:134px}
   .pill{padding-block:12px;padding-inline:calc(var(--img) * .5 + 14px) 18px}
   .price{font-size:17px}
+  .pill h2{font-size:20px}
   .tab{margin-inline:calc(var(--img) * .5 - 6px) 16px}
   .toggle,.accordion-inner{padding-inline:16px}
   .toggle{font-size:11.5px;min-height:40px}

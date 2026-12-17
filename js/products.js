@@ -9,15 +9,44 @@
  *  price       preço em reais (número)
  *  image       caminho da foto, ex.: "assets/products/bolo-nozes.jpg"
  *              (deixe null para mostrar o marcador "Foto em breve")
- *  description lista de sabores/recheios/detalhes (deixe [] enquanto não houver)
+ *  description texto da descrição (ou lista de itens); deixe "" enquanto não houver
  */
 const products = [
-  { id: 1, name: "Bolo de nozes",     weight: "", price: 182.50, image: "assets/products/bolo-nozes.jpg", description: [] },
-  { id: 2, name: "Bolo de morango",   weight: "", price: 170.00, image: "assets/products/bolo-morango.jpg", description: [] },
-  { id: 3, name: "Bolo de maracujá",  weight: "", price: 219.50, image: "assets/products/bolo-maracuja.jpg", description: [] },
-  { id: 4, name: "Guirlandas",        weight: "", price: 159.00, image: "assets/products/guirlanda-brownie.jpg", description: [] },
-  { id: 5, name: "Bombom de uva",     weight: "", price: 150.00, image: "assets/products/bombom-uva.jpg", description: [] },
-  { id: 6, name: "Bombom de morango", weight: "", price: 160.00, image: "assets/products/bombom-morango.jpg", description: [] }
+  {
+    id: 1, name: "Bolo de Strogonoff de Nozes", weight: "Peso médio: 2,5 kg", price: 182.50,
+    image: "assets/products/bolo-nozes.jpg",
+    description: "Massa chiffon, strogonoff de nozes, brigadeiro Galak e cobertura de chantininho de doce de leite e granulé branco."
+  },
+  {
+    id: 2, name: "Bolo Morango Trufado", weight: "Peso médio: 2,5 kg", price: 170.00,
+    image: "assets/products/bolo-morango.jpg",
+    description: "Massa chiffon, brigadeiro branco aerado, morangos e creme belga. Cobertura de chantininho, morangos e docinhos de leite ninho."
+  },
+  {
+    id: 3, name: "Bolo Maracujá Black", weight: "Peso médio: 2,8 kg", price: 219.50,
+    image: "assets/products/bolo-maracuja.jpg",
+    description: "Massa black, brigadeiro de maracujá in natura, brigadeiro gourmet. Decorado com brigadeiro, granulé e brigadeiros boleados."
+  },
+  {
+    id: 4, name: "Guirlanda Natalina", weight: "Peso médio: 1,8 kg", price: 159.00,
+    image: "assets/products/guirlanda-brownie.jpg",
+    description: "Base de brownie triplo chocolate, brigadeiro Galak, brigadeiro gourmet, brigadeiros boleados, Ferrero Rocher, morangos, nozes inteiras e laço decorativo."
+  },
+  {
+    id: 7, name: "Guirlanda Kinder Bueno", weight: "", price: 159.00,
+    image: null,
+    description: "Base de brownie triplo chocolate, brigadeiro de leite ninho, Nutella, pedaços de Kinder Bueno White, brigadeiros boleados, morangos e laço decorativo."
+  },
+  {
+    id: 5, name: "Bombom de uva na taça de acrílico", weight: "", price: 150.00,
+    image: "assets/products/bombom-uva.jpg",
+    description: "Brigadeiro Galak, brigadeiro de leite ninho, uva Thompson, brigadeiro gourmet e granulé."
+  },
+  {
+    id: 6, name: "Bombom de morango na taça de acrílico", weight: "", price: 160.00,
+    image: "assets/products/bombom-morango.jpg",
+    description: "Morangos, brigadeiro de leite ninho aerado, brigadeiro gourmet, pedaços de brownie e geleia artesanal de morango."
+  }
 ];
 
 /* Informações do rodapé — preencha quando a confeitaria fornecer. */

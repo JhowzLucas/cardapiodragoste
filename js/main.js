@@ -6,9 +6,9 @@
     ? `<img class="product-image" src="${esc(p.image)}" alt="${esc(p.name)} — Dragoste Confeitaria" loading="lazy" tabindex="0" role="button" aria-label="Ampliar foto de ${esc(p.name)}">`
     : `<div class="product-image placeholder" role="img" aria-label="Foto de ${esc(p.name)} em breve"><span>Foto<br>em breve</span></div>`;
 
-  const details = p => p.description.length
-    ? `<ul>${p.description.map(d => `<li>${esc(d)}</li>`).join("")}</ul>`
-    : `<p class="soon">Descrição em breve.</p>`;
+  const details = p => !p.description?.length ? `<p class="soon">Descrição em breve.</p>`
+    : typeof p.description === "string" ? `<p class="desc">${esc(p.description)}</p>`
+    : `<ul>${p.description.map(d => `<li>${esc(d)}</li>`).join("")}</ul>`;
 
   const card = p => `
     <li class="product-card" data-card>
