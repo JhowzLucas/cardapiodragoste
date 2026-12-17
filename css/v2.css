@@ -44,11 +44,10 @@ main{padding:30px 0 8px}
 .ribbon{position:relative;z-index:1;min-height:calc(var(--img) * .62);display:flex;flex-direction:column;justify-content:center;
   padding:12px 30px 12px calc(var(--img) * .5 + 16px);color:var(--wine);
   border-radius:16px 70px 16px 16px;
-  background:linear-gradient(174deg,var(--beige-light) 0 18%,var(--beige) 18% 80%,var(--beige-dark) 80%);
+  background:var(--beige-light);
   box-shadow:0 10px 22px rgba(40,4,16,.35)}
 .row:nth-child(even) .ribbon{padding:12px calc(var(--img) * .5 + 16px) 12px 30px;text-align:right;
-  border-radius:70px 16px 16px 16px;
-  background:linear-gradient(186deg,var(--beige-light) 0 18%,var(--beige) 18% 80%,var(--beige-dark) 80%)}
+  border-radius:70px 16px 16px 16px}
 
 /* Faixa menor embaixo, com o Ver detalhes */
 .tab{position:relative;z-index:0;margin:-20px 26px 0 calc(var(--img) * .25);padding:20px 22px 0 calc(var(--img) * .25 + 16px);
