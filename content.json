@@ -62,9 +62,10 @@
       "name": "Guirlanda Kinder Bueno",
       "weight": "Peso médio: 1,8 kg",
       "price": 159,
-      "image": "assets/products/guirlanda-kinder-1.jpg",
+      "image": "assets/products/guirlanda-kinder.jpg",
       "description": "Base de brownie triplo chocolate, brigadeiro de leite ninho, Nutella, pedaços de Kinder Bueno White, brigadeiros boleados, morangos e laço decorativo.",
       "gallery": [
+        "assets/products/guirlanda-kinder-1.jpg",
         "assets/products/guirlanda-kinder-2.jpg",
         "assets/products/guirlanda-kinder-3.jpg",
         "assets/products/guirlanda-kinder-4.jpg"
