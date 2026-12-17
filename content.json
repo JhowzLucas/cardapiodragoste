@@ -44,7 +44,11 @@
       "weight": "Peso médio: 2,8 kg",
       "price": 219.5,
       "image": "assets/products/bolo-maracuja.jpg",
-      "description": "Massa black, brigadeiro de maracujá in natura, brigadeiro gourmet. Decorado com brigadeiro, granulé e brigadeiros boleados."
+      "description": "Massa black, brigadeiro de maracujá in natura, brigadeiro gourmet. Decorado com brigadeiro, granulé e brigadeiros boleados.",
+      "gallery": [
+        "assets/products/bolo-maracuja-1.jpg",
+        "assets/products/bolo-maracuja-2.jpg"
+      ]
     },
     {
       "id": 4,
