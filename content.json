@@ -95,7 +95,10 @@
       "weight": "Peso médio: 1,9 kg",
       "price": 160,
       "image": "assets/products/bombom-morango.jpg",
-      "description": "Morangos, brigadeiro de leite ninho aerado, brigadeiro gourmet, pedaços de brownie e geleia artesanal de morango."
+      "description": "Morangos, brigadeiro de leite ninho aerado, brigadeiro gourmet, pedaços de brownie e geleia artesanal de morango.",
+      "gallery": [
+        "assets/products/bombom-morango-1.jpg"
+      ]
     },
     {
       "id": 8,
