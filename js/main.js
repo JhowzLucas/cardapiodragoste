@@ -1,4 +1,14 @@
-{
+(async () => {
+  let data;
+  try { data = await loadContent("v1"); }
+  catch (err) { console.error("Não foi possível carregar content.json", err); return; }
+  const products = data.products || [];
+  const contact = Object.assign({ whatsapp: "", phone: "", instagram: "", notes: [] }, data.contact);
+  const S = data.site || {};
+  if (S.titleSmall || S.titleBig) document.querySelector(".hero h1").textContent = [S.titleSmall, S.titleBig].filter(Boolean).join(" ");
+  if (S.subtitle !== undefined) document.querySelector(".hero p").textContent = S.subtitle;
+  if (S.footerTitle) document.querySelector("footer h2").textContent = S.footerTitle;
+
   const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -74,4 +84,4 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 
   initZoom(list);
-}
+})();

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel — Cardápio Dragoste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="bar">
+  <img src="assets/logo-light.png" alt="Dragoste">
+  <h1>Painel do cardápio</h1>
+  <nav><a href="/" target="_blank" rel="noopener">Ver site</a><a href="/v2" target="_blank" rel="noopener">Ver versão 2</a></nav>
+</header>
+
+<section id="login" class="login">
+  <form id="loginForm" class="card">
+    <h2>Entrar</h2>
+    <label>Senha<input id="pw" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Entrar</button>
+    <p id="loginMsg" class="msg" role="alert"></p>
+  </form>
+</section>
+
+<main id="editor" hidden>
+  <section class="card">
+    <h2>Produtos</h2>
+    <p class="hint">A foto é recortada em quadrado automaticamente. A ordem aqui é a ordem no site.</p>
+    <div id="products"></div>
+    <button class="btn ghost" type="button" id="addProduct">+ Adicionar produto</button>
+  </section>
+
+  <section class="card">
+    <h2>Textos</h2>
+    <div class="grid">
+      <label>Título (parte pequena)<input data-f="site.titleSmall" maxlength="120"></label>
+      <label>Título (parte grande)<input data-f="site.titleBig" maxlength="120"></label>
+      <label>Subtítulo (versão 1)<input data-f="site.subtitle" maxlength="120"></label>
+      <label>Chamada do rodapé<input data-f="site.footerTitle" maxlength="120"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Contato</h2>
+    <div class="grid">
+      <label>WhatsApp (só números, com 55 e DDD)<input data-f="contact.whatsapp" inputmode="numeric" placeholder="5542999999999"></label>
+      <label>Telefone como aparece no site<input data-f="contact.phone" placeholder="(42) 99999-9999"></label>
+      <label>Instagram (sem @)<input data-f="contact.instagram"></label>
+      <label>Avisos no rodapé (um por linha)<textarea data-f="contact.notes" data-lines rows="3" placeholder="Encomendas até 20/12"></textarea></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Cores e fontes</h2>
+    <div class="grid">
+      <label class="color">Cor principal (topo, rodapé e fundo da versão 2)<input type="color" data-f="theme.primary"></label>
+      <label class="color">Cor de destaque (preços e botões)<input type="color" data-f="theme.accent"></label>
+      <label class="color">Fundo da página (versão 1)<input type="color" data-f="theme.background"></label>
+      <label class="color">Cor dos cards (versão 1)<input type="color" data-f="theme.cardV1"></label>
+      <label class="color">Cor das faixas (versão 2)<input type="color" data-f="theme.ribbonV2"></label>
+      <label>Fonte dos títulos<select data-f="theme.fontTitle" data-fonts></select></label>
+      <label>Fonte dos textos<select data-f="theme.fontBody" data-fonts></select></label>
+    </div>
+    <button class="btn ghost" type="button" id="resetTheme">Voltar às cores e fontes originais</button>
+  </section>
+</main>
+
+<div id="savebar" class="savebar" hidden>
+  <p id="saveMsg" class="msg" role="status">Nenhuma alteração.</p>
+  <button class="btn" type="button" id="save" disabled>Salvar alterações</button>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

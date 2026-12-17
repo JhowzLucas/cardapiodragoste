@@ -1,12 +1,15 @@
 :root{
-  --red:#BC274A; --red-deep:#7E1430;
+  --ft:"Playfair Display",Georgia,serif;
+  --fb:"Montserrat",system-ui,sans-serif;
+  --accent:#BC274A; --ribbon:#F4E7DB;
+  --red:#BC274A; --red-deep:color-mix(in srgb,var(--red) 62%,#000);
   --beige:#E6D2C0; --beige-light:#F4E7DB; --beige-dark:#D3B9A3;
   --wine:#4A1A26; --muted:#7E5560;
   --cream:#F6E4DA; --white:#FFFFFF;
 }
 *{box-sizing:border-box;min-width:0}
-body{margin:0;position:relative;color:var(--cream);font:16px/1.45 "Montserrat",system-ui,sans-serif;overflow-x:clip;
-  background:radial-gradient(120% 60% at 50% 0,#D0335A 0,var(--red) 45%,var(--red-deep) 100%) fixed var(--red-deep)}
+body{margin:0;position:relative;color:var(--cream);font:16px/1.45 var(--fb);overflow-x:clip;
+  background:radial-gradient(120% 60% at 50% 0,color-mix(in srgb,var(--red) 88%,#fff) 0,var(--red) 45%,var(--red-deep) 100%) fixed var(--red-deep)}
 .page{max-width:640px;margin:0 auto;overflow-x:clip;overflow-y:visible}
 
 /* Cabeçalho */
@@ -18,8 +21,8 @@ body{margin:0;position:relative;color:var(--cream);font:16px/1.45 "Montserrat",s
 .logo{width:clamp(84px,22vw,110px);height:auto;display:block;margin:0 auto 4px;filter:drop-shadow(0 4px 8px rgba(60,8,24,.35))}
 h1{margin:0;line-height:.9}
 h1 .script{display:block}
-.script{display:block;font:italic 400 clamp(30px,8vw,44px)/1 "Playfair Display",Georgia,serif;color:var(--cream);transform:rotate(-4deg);margin-bottom:-6px}
-.big{display:block;font:900 clamp(78px,22vw,124px)/.95 "Playfair Display",Georgia,serif;color:var(--white);letter-spacing:.01em;
+.script{display:block;font:italic 400 clamp(30px,8vw,44px)/1 var(--ft);color:var(--cream);transform:rotate(-4deg);margin-bottom:-6px}
+.big{display:block;font:900 clamp(78px,22vw,124px)/.95 var(--ft);color:var(--white);letter-spacing:.01em;
   text-shadow:0 6px 0 rgba(60,8,24,.28),0 14px 24px rgba(60,8,24,.35)}
 
 /* Logo flutuando, igual à versão principal */
@@ -62,29 +65,29 @@ main{padding:30px 0 8px}
 .ribbon{position:relative;z-index:1;min-height:calc(var(--img) * .62);display:flex;flex-direction:column;justify-content:center;
   padding:12px 30px 12px calc(var(--img) * .5 + 16px);color:var(--wine);
   border-radius:12px 40px 12px 12px;
-  background:var(--beige-light);
+  background:var(--ribbon);
   box-shadow:0 10px 22px rgba(40,4,16,.35)}
 .row:nth-child(even) .ribbon{padding:12px calc(var(--img) * .5 + 16px) 12px 30px;text-align:right;
   border-radius:40px 12px 12px 12px}
 
 /* Faixa menor embaixo, com o Ver detalhes */
 .tab{position:relative;z-index:0;margin:-20px 26px 0 calc(var(--img) * .25);padding:20px 22px 0 calc(var(--img) * .25 + 16px);
-  background:linear-gradient(180deg,#F7EDE4,#EEDDCE);border-radius:0 0 40px 40px;box-shadow:0 10px 20px rgba(40,4,16,.28)}
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ribbon) 70%,#fff),color-mix(in srgb,var(--ribbon) 92%,#000));border-radius:0 0 40px 40px;box-shadow:0 10px 20px rgba(40,4,16,.28)}
 .row:nth-child(even) .tab{margin:-20px calc(var(--img) * .25) 0 26px;padding:20px calc(var(--img) * .25 + 16px) 0 22px;text-align:right}
 .tab::before{content:"";position:absolute;inset:20px 0 auto;height:12px;pointer-events:none;
   background:linear-gradient(180deg,rgba(74,26,38,.34),rgba(74,26,38,.1) 35%,rgba(74,26,38,0));filter:blur(1.5px);
   -webkit-mask:linear-gradient(90deg,#0000,#000 40px,#000 calc(100% - 40px),#0000);mask:linear-gradient(90deg,#0000,#000 40px,#000 calc(100% - 40px),#0000)}
 
-.ribbon h2{margin:0;font:700 clamp(20px,5.2vw,26px)/1.1 "Playfair Display",Georgia,serif;color:var(--wine)}
-.ribbon small{font:600 13px "Montserrat",sans-serif;color:var(--muted);white-space:nowrap}
-.price{margin:4px 0 0;font-weight:700;font-size:19px;color:var(--red);font-variant-numeric:tabular-nums}
+.ribbon h2{margin:0;font:700 clamp(20px,5.2vw,26px)/1.1 var(--ft);color:var(--wine)}
+.ribbon small{font:600 13px var(--fb);color:var(--muted);white-space:nowrap}
+.price{margin:4px 0 0;font-weight:700;font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums}
 .row:nth-child(even) .more{margin-left:auto}
 .row:nth-child(even) .flavors{justify-content:flex-end}
 
 .more{display:flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;background:none;cursor:pointer;
-  color:var(--muted);opacity:.7;font:500 12px "Montserrat",sans-serif;transition:opacity 200ms,color 200ms}
-.more:hover,.more:focus-visible,.more[aria-expanded=true]{opacity:1;color:var(--red)}
-.more:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+  color:var(--muted);opacity:.7;font:500 12px var(--fb);transition:opacity 200ms,color 200ms}
+.more:hover,.more:focus-visible,.more[aria-expanded=true]{opacity:1;color:var(--accent)}
+.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .more svg{width:10px;height:7px;transition:transform 300ms ease}
 .more[aria-expanded=true] svg{transform:rotate(180deg)}
 .more span{background:linear-gradient(currentColor 0 0) 0 100%/0 1px no-repeat;transition:background-size 250ms}
@@ -95,7 +98,7 @@ main{padding:30px 0 8px}
 .acc-inner{overflow:hidden;font-size:14px}
 .acc-inner > *{margin:0 0 14px;padding-top:2px}
 .flavors{list-style:none;display:flex;flex-wrap:wrap;gap:2px 16px}
-.flavors li::before{content:"★ ";font-size:11px;color:var(--red)}
+.flavors li::before{content:"★ ";font-size:11px;color:var(--accent)}
 .soon{font-style:italic;color:var(--muted)}
 .acc-inner{color:var(--wine)}
 
@@ -112,10 +115,10 @@ main{padding:30px 0 8px}
 
 /* Rodapé */
 footer{text-align:center;padding:44px 20px 30px;margin-top:30px;background:rgba(60,8,24,.28)}
-footer h2{margin:0;font:700 clamp(28px,6vw,36px)/1.1 "Playfair Display",Georgia,serif;color:var(--white)}
+footer h2{margin:0;font:700 clamp(28px,6vw,36px)/1.1 var(--ft);color:var(--white)}
 #contact{display:flex;flex-direction:column;align-items:center}
 footer p{margin:8px 0}
-.cta{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;padding:14px 26px;border-radius:999px;background:var(--beige-light);color:var(--red);
+.cta{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;padding:14px 26px;border-radius:999px;background:var(--ribbon);color:var(--accent);
   font-weight:600;text-decoration:none;box-shadow:0 8px 18px rgba(40,4,16,.35);transition:background-color 250ms,color 250ms,transform 250ms,box-shadow 250ms}
 .cta svg{width:22px;height:22px;flex:none;transition:transform 350ms ease}
 .cta:hover,.cta:focus-visible{background:var(--white);color:#7A1230;transform:translateY(-3px);box-shadow:0 14px 26px rgba(40,4,16,.45)}

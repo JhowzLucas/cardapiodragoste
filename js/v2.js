@@ -1,4 +1,14 @@
-{
+(async () => {
+  let data;
+  try { data = await loadContent("v2"); }
+  catch (err) { console.error("Não foi possível carregar content.json", err); return; }
+  const products = data.products || [];
+  const contact = Object.assign({ whatsapp: "", phone: "", instagram: "", notes: [] }, data.contact);
+  const S = data.site || {};
+  if (S.titleSmall) document.querySelector(".script").textContent = S.titleSmall;
+  if (S.titleBig) document.querySelector(".big").firstChild.textContent = S.titleBig;
+  if (S.footerTitle) document.querySelector("footer h2").textContent = S.footerTitle;
+
   const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const star = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.6 5.5 4.5 9.4 10 10-5.5.6-9.4 4.5-10 10-.6-5.5-4.5-9.4-10-10C5.5 9.4 9.4 5.5 10 0z"/></svg>`;
@@ -74,4 +84,4 @@
   if (c.instagram) lines.push(`<a class="insta" href="https://www.instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">${igIcon}<span>@${esc(c.instagram)}</span></a>`);
   document.getElementById("contact").innerHTML = lines.join("");
   document.getElementById("year").textContent = new Date().getFullYear();
-}
+})();

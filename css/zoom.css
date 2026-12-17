@@ -10,7 +10,7 @@ img.product-image:focus-visible{outline:3px solid #fff;outline-offset:3px}
   border:5px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.45);cursor:zoom-out;will-change:transform}
 .lightbox figcaption{text-align:center;color:#F6DCD1;opacity:0;transform:translateY(10px);transition:opacity 300ms ease,transform 300ms ease}
 .lightbox.open figcaption{opacity:1;transform:none;transition-delay:250ms}
-.lightbox figcaption strong{display:block;font:700 clamp(24px,4vw,32px)/1.1 "Playfair Display",Georgia,serif}
+.lightbox figcaption strong{display:block;font:700 clamp(24px,4vw,32px)/1.1 var(--ft)}
 .lightbox figcaption span{font-weight:600;font-size:18px}
 .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
   background:rgba(255,255,255,.92);color:#7A1230;font-size:26px;line-height:1;opacity:0;transition:opacity 300ms ease,transform 200ms ease}

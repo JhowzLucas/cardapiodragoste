@@ -25,3 +25,19 @@ npx serve .
 ## Publicação
 
 Hospedado na Vercel como site estático (sem comando de build, diretório de saída = raiz).
+
+## Painel de edição (`/admin`)
+
+Textos, produtos, fotos, cores e fontes ficam em `content.json`, que as duas versões leem.
+O painel em `/admin` edita esse arquivo, e a API em `api/save.js` grava um commit no GitHub. A Vercel então publica sozinha.
+
+Variáveis de ambiente na Vercel (Settings → Environment Variables):
+
+| Nome | Valor |
+| --- | --- |
+| `ADMIN_PASSWORD` | senha forte do painel |
+| `GITHUB_TOKEN` | token *fine-grained* só deste repositório, com permissão **Contents: Read and write** |
+| `GITHUB_REPO` | `JhowzLucas/cardapiodragoste` |
+| `GITHUB_BRANCH` | `main` |
+
+Nunca coloque a senha nem o token no código.

@@ -1,4 +1,6 @@
 :root{
+  --ft:"Playfair Display",Georgia,serif;
+  --fb:"Montserrat",system-ui,sans-serif;
   color-scheme:light dark;
   --bg:light-dark(#F7EFEA,#2A0C16);
   --ink:light-dark(#4A1A26,#F3DDD3);
@@ -14,8 +16,8 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Montserrat",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.05}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2{font-family:var(--ft);margin:0;line-height:1.05}
 
 /* Header */
 .top{position:relative;z-index:1;filter:drop-shadow(0 10px 10px rgba(90,20,40,.28)) drop-shadow(0 2px 3px rgba(90,20,40,.18))}
@@ -62,7 +64,7 @@ main{max-width:900px;margin:0 auto;padding:44px 48px 24px;overflow-x:clip;overfl
   -webkit-mask:linear-gradient(90deg,#0000,#000 56px,#000 calc(100% - 56px),#0000);
           mask:linear-gradient(90deg,#0000,#000 56px,#000 calc(100% - 56px),#0000)}
 .toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 22px;border:0;background:none;
-  color:var(--muted);opacity:.6;font:500 12px "Montserrat",system-ui,sans-serif;cursor:pointer;border-radius:0 0 40px 40px}
+  color:var(--muted);opacity:.6;font:500 12px var(--fb);cursor:pointer;border-radius:0 0 40px 40px}
 .toggle:hover,.toggle:focus-visible{color:var(--brand);opacity:1}
 .toggle:focus-visible{outline:2px solid var(--brand);outline-offset:-4px}
 .toggle svg{width:10px;height:7px;flex:none;transition:transform 300ms ease}
