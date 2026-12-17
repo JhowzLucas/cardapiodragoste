@@ -22,6 +22,10 @@ h1 .script{display:block}
 .big{display:block;font:900 clamp(78px,22vw,124px)/.95 "Playfair Display",Georgia,serif;color:var(--white);letter-spacing:.01em;
   text-shadow:0 6px 0 rgba(60,8,24,.28),0 14px 24px rgba(60,8,24,.35)}
 
+/* Logo flutuando, igual à versão principal */
+@keyframes float{50%{transform:translateY(-6px)}}
+.logo{animation:float 5s ease-in-out infinite}
+
 /* Título piscando como as estrelinhas */
 .big{position:relative;display:inline-block;animation:glow 3.2s ease-in-out infinite}
 .script{animation:soft 3.2s ease-in-out infinite 1.6s}
