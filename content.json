@@ -84,7 +84,10 @@
       "weight": "Peso médio: 1,9 kg",
       "price": 150,
       "image": "assets/products/bombom-uva.jpg",
-      "description": "Brigadeiro Galak, brigadeiro de leite ninho, uva Thompson, brigadeiro gourmet e granulé."
+      "description": "Brigadeiro Galak, brigadeiro de leite ninho, uva Thompson, brigadeiro gourmet e granulé.",
+      "gallery": [
+        "assets/products/bombom-uva-1.jpg"
+      ]
     },
     {
       "id": 6,
