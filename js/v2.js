@@ -7,13 +7,25 @@
     ? `<img class="product-image" src="${esc(p.image)}" alt="${esc(p.name)} — Dragoste Confeitaria" loading="lazy" tabindex="0" role="button" aria-label="Ampliar foto de ${esc(p.name)}">`
     : `<div class="product-image placeholder" role="img" aria-label="Foto de ${esc(p.name)} em breve"><span>Foto<br>em breve</span></div>`;
 
+  const details = p => p.description.length
+    ? `<ul class="flavors">${p.description.map(d => `<li>${esc(d)}</li>`).join("")}</ul>`
+    : `<p class="soon">Descrição em breve.</p>`;
+
   const row = p => `
     <li class="row" data-card>
       ${photo(p)}
       <div class="ribbon">
         <h2><span data-name>${esc(p.name)}</span>${p.weight ? ` <small>${esc(p.weight)}</small>` : ""}</h2>
-        ${p.description.length ? `<ul class="flavors">${p.description.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
-        <p class="price" data-price>${brl.format(p.price)}</p>
+        <div class="line">
+          <button class="more" type="button" aria-expanded="false" aria-controls="v2det-${p.id}" id="v2btn-${p.id}">
+            <span>Ver mais</span>
+            <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="price" data-price>${brl.format(p.price)}</p>
+        </div>
+        <div class="acc" id="v2det-${p.id}" role="region" aria-labelledby="v2btn-${p.id}" inert>
+          <div class="acc-inner">${details(p)}</div>
+        </div>
       </div>
       <span class="star">${star}</span>
     </li>`;
@@ -29,6 +41,21 @@
     }), { threshold: 0.35, rootMargin: "0px 0px -12% 0px" });
     menu.querySelectorAll(".row").forEach(el => io.observe(el));
   }
+
+  // Ver mais: um aberto por vez
+  const setOpen = (btn, open) => {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.setAttribute("aria-expanded", open);
+    panel.classList.toggle("open", open);
+    panel.inert = !open;
+  };
+  menu.addEventListener("click", e => {
+    const btn = e.target.closest(".more");
+    if (!btn) return;
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    menu.querySelectorAll('.more[aria-expanded="true"]').forEach(b => b !== btn && setOpen(b, false));
+    setOpen(btn, open);
+  });
 
   initZoom(menu);
 

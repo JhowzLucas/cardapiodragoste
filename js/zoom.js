@@ -17,7 +17,8 @@ function initZoom(root) {
     const r = source.getBoundingClientRect(), t = big.getBoundingClientRect();
     const dx = r.left + r.width / 2 - (t.left + t.width / 2);
     const dy = r.top + r.height / 2 - (t.top + t.height / 2);
-    return { transform: `translate(${dx}px,${dy}px) scale(${r.width / t.width})`, borderRadius: "50%" };
+    const rad = getComputedStyle(source).borderRadius;
+    return { transform: `translate(${dx}px,${dy}px) scale(${r.width / t.width})`, borderRadius: rad.includes("%") ? rad : `${parseFloat(rad) * t.width / r.width}px` };
   };
 
   const openPhoto = img => {

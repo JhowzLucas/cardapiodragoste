@@ -1,6 +1,7 @@
 :root{
   --red:#BC274A; --red-deep:#7E1430;
-  --green:#176347; --green-light:#22855F; --green-dark:#0F4732;
+  --beige:#E6D2C0; --beige-light:#F4E7DB; --beige-dark:#D3B9A3;
+  --wine:#4A1A26; --muted:#7E5560;
   --cream:#F6E4DA; --white:#FFFFFF;
 }
 *{box-sizing:border-box;min-width:0}
@@ -16,35 +17,53 @@ body{margin:0;position:relative;color:var(--cream);font:16px/1.45 "Montserrat",s
   filter:blur(1.6px) drop-shadow(0 10px 18px rgba(40,4,16,.35));opacity:.95;transform:rotate(-8deg);transform-origin:top right}
 .logo{width:clamp(84px,22vw,110px);height:auto;display:block;margin:0 auto 4px;filter:drop-shadow(0 4px 8px rgba(60,8,24,.35))}
 h1{margin:0;line-height:.9}
-.script{display:block;font:400 clamp(38px,10vw,56px)/1 "Great Vibes",cursive;color:var(--cream);transform:rotate(-4deg);margin-bottom:-6px}
+.script{display:block;font:italic 400 clamp(30px,8vw,44px)/1 "Playfair Display",Georgia,serif;color:var(--cream);transform:rotate(-4deg);margin-bottom:-6px}
 .big{display:block;font:900 clamp(78px,22vw,124px)/.95 "Playfair Display",Georgia,serif;color:var(--white);letter-spacing:.01em;
   text-shadow:0 6px 0 rgba(60,8,24,.28),0 14px 24px rgba(60,8,24,.35)}
 
-/* Lista de produtos: faixas verdes com a foto na ponta, alternando */
-main{padding:28px 0 8px}
-#menu{list-style:none;margin:0;padding:0;display:grid;gap:26px}
-.row{--img:132px;position:relative;display:flex;align-items:center;min-height:var(--img)}
+/* Lista de produtos: faixas bege com a foto na ponta, alternando */
+main{padding:30px 0 8px}
+#menu{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.row{--img:128px;position:relative;display:flex;align-items:flex-start;padding:10px 0}
 .row:nth-child(even){flex-direction:row-reverse}
 
-.product-image{position:absolute;z-index:2;top:50%;left:10px;translate:0 -50%;width:var(--img);aspect-ratio:1/1;border-radius:50%;object-fit:cover;
-  border:4px solid var(--cream);box-shadow:0 12px 26px rgba(40,4,16,.45);transition:transform 400ms cubic-bezier(.2,.8,.3,1.3)}
-.row:nth-child(even) .product-image{left:auto;right:10px}
+.product-image{position:absolute;z-index:2;top:0;left:14px;width:var(--img);aspect-ratio:1/1;border-radius:28%;object-fit:cover;
+  border:4px solid var(--beige-light);box-shadow:0 12px 26px rgba(40,4,16,.45);transition:transform 400ms cubic-bezier(.2,.8,.3,1.3)}
+.row:nth-child(even) .product-image{left:auto;right:14px}
 .row:hover img.product-image{transform:scale(1.05) rotate(-3deg)}
+.row:nth-child(even):hover img.product-image{transform:scale(1.05) rotate(3deg)}
 .placeholder{display:grid;place-items:center;background:#F3D3C6;color:var(--red);font-size:12px;font-weight:700;text-align:center;line-height:1.3}
 
-.ribbon{position:relative;flex:1;min-height:calc(var(--img) * .68);display:flex;flex-direction:column;justify-content:center;margin-left:calc(var(--img) * .55);padding:14px 18px 12px calc(var(--img) * .5 + 18px);
-  border-radius:40px 0 0 40px;color:var(--cream);
-  background:linear-gradient(168deg,var(--green-light) 0 22%,var(--green) 22% 78%,var(--green-dark) 78%);
+.ribbon{position:relative;flex:1;min-height:calc(var(--img) * .8);margin:calc(var(--img) * .12) 18px 0 calc(var(--img) * .55 + 14px);
+  padding:12px 18px 8px calc(var(--img) * .5 + 16px);border-radius:14px 26px 26px 14px;color:var(--wine);
+  background:linear-gradient(168deg,var(--beige-light) 0 24%,var(--beige) 24% 80%,var(--beige-dark) 80%);
   box-shadow:0 10px 22px rgba(40,4,16,.35)}
-.row:nth-child(even) .ribbon{margin-left:0;margin-right:calc(var(--img) * .55);padding:14px calc(var(--img) * .5 + 18px) 12px 18px;border-radius:0 40px 40px 0}
-.ribbon h2{margin:0;font:700 clamp(21px,5.4vw,27px)/1.1 "Playfair Display",Georgia,serif;color:var(--white)}
-.ribbon small{font:600 13px "Montserrat",sans-serif;color:var(--cream);opacity:.9;white-space:nowrap}
-.flavors{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}
-.flavors li::before{content:"★ ";font-size:11px}
-.price{margin:8px 0 0;text-align:right;font-weight:700;font-size:19px;color:var(--white);font-variant-numeric:tabular-nums}
+.row:nth-child(even) .ribbon{margin:calc(var(--img) * .12) calc(var(--img) * .55 + 14px) 0 18px;
+  padding:12px calc(var(--img) * .5 + 16px) 8px 18px;border-radius:26px 14px 14px 26px}
+.ribbon h2{margin:0;font:700 clamp(20px,5.2vw,26px)/1.1 "Playfair Display",Georgia,serif;color:var(--wine)}
+.ribbon small{font:600 13px "Montserrat",sans-serif;color:var(--muted);white-space:nowrap}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{margin:0;font-weight:700;font-size:19px;color:var(--red);font-variant-numeric:tabular-nums}
 
-.star{position:absolute;width:24px;top:-14px;right:calc(var(--img) * .2);fill:var(--white);filter:drop-shadow(0 2px 3px rgba(40,4,16,.3))}
-.row:nth-child(even) .star{right:auto;left:calc(var(--img) * .2);top:auto;bottom:-16px;width:20px}
+.more{display:flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;background:none;cursor:pointer;
+  color:var(--muted);opacity:.7;font:500 12px "Montserrat",sans-serif;transition:opacity 200ms,color 200ms}
+.more:hover,.more:focus-visible,.more[aria-expanded=true]{opacity:1;color:var(--red)}
+.more:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.more svg{width:10px;height:7px;transition:transform 300ms ease}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.more span{background:linear-gradient(currentColor 0 0) 0 100%/0 1px no-repeat;transition:background-size 250ms}
+.more:hover span{background-size:100% 1px}
+
+.acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms ease}
+.acc.open{grid-template-rows:1fr}
+.acc-inner{overflow:hidden;font-size:14px}
+.acc-inner > *{margin:0 0 10px;padding-top:8px;border-top:1px solid rgba(74,26,38,.18)}
+.flavors{list-style:none;display:flex;flex-wrap:wrap;gap:2px 16px}
+.flavors li::before{content:"★ ";font-size:11px;color:var(--red)}
+.soon{font-style:italic;color:var(--muted)}
+
+.star{position:absolute;width:24px;top:-6px;right:28px;fill:var(--white);filter:drop-shadow(0 2px 3px rgba(40,4,16,.3))}
+.row:nth-child(even) .star{right:auto;left:28px;top:auto;bottom:-14px;width:20px}
 .star svg{display:block;width:100%;animation:twinkle 3s ease-in-out infinite}
 .row:nth-child(3n+2) .star svg{animation-delay:1s}.row:nth-child(3n) .star svg{animation-delay:2s}
 @keyframes twinkle{50%{opacity:.4;transform:scale(.7)}}
@@ -56,13 +75,13 @@ main{padding:28px 0 8px}
 
 /* Rodapé */
 footer{text-align:center;padding:44px 20px 30px;margin-top:30px;background:rgba(60,8,24,.28)}
-footer h2{margin:0;font:400 clamp(36px,9vw,48px)/1 "Great Vibes",cursive;color:var(--white)}
+footer h2{margin:0;font:700 clamp(28px,6vw,36px)/1.1 "Playfair Display",Georgia,serif;color:var(--white)}
 #contact{display:flex;flex-direction:column;align-items:center}
 footer p{margin:8px 0}
-.cta{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;padding:14px 26px;border-radius:999px;background:var(--green);color:var(--white);
+.cta{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;padding:14px 26px;border-radius:999px;background:var(--beige-light);color:var(--red);
   font-weight:600;text-decoration:none;box-shadow:0 8px 18px rgba(40,4,16,.35);transition:background-color 250ms,color 250ms,transform 250ms,box-shadow 250ms}
 .cta svg{width:22px;height:22px;flex:none;transition:transform 350ms ease}
-.cta:hover,.cta:focus-visible{background:var(--white);color:var(--green);transform:translateY(-3px);box-shadow:0 14px 26px rgba(40,4,16,.45)}
+.cta:hover,.cta:focus-visible{background:var(--white);color:#7A1230;transform:translateY(-3px);box-shadow:0 14px 26px rgba(40,4,16,.45)}
 .cta:hover svg{transform:rotate(-12deg) scale(1.12)}
 .cta:active{transform:scale(.97)}
 .cta:focus-visible,.insta:focus-visible{outline:2px solid var(--white);outline-offset:3px}
@@ -73,8 +92,8 @@ footer p{margin:8px 0}
 .fine{font-size:13px;opacity:.7}
 
 @media (min-width:600px){
-  .row{--img:168px}
-  .ribbon{padding-top:20px;padding-bottom:16px}
+  .row{--img:160px}
+  .ribbon{padding-top:18px}
   .price{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){
