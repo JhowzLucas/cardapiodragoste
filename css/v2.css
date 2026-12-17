@@ -46,8 +46,7 @@ main{padding:30px 0 8px}
   box-shadow:0 10px 22px rgba(40,4,16,.35)}
 .row:nth-child(even) .ribbon{margin:calc(var(--img) * .12) calc(var(--img) * .55 + 14px) 0 18px;
   padding:12px calc(var(--img) * .5 + 16px) 6px 30px;text-align:right;
-  border-radius:90px 12px 12px 0 / 100% 12px 12px 0;
-  background:linear-gradient(186deg,var(--beige-light) 0 18%,var(--beige) 18% 80%,var(--beige-dark) 80%)}
+  border-radius:12px 90px 0 12px / 12px 100% 0 12px}
 .ribbon h2{margin:0;font:700 clamp(20px,5.2vw,26px)/1.1 "Playfair Display",Georgia,serif;color:var(--wine)}
 .ribbon small{font:600 13px "Montserrat",sans-serif;color:var(--muted);white-space:nowrap}
 .price{margin:6px 0 0;font-weight:700;font-size:19px;color:var(--red);font-variant-numeric:tabular-nums}
