@@ -28,7 +28,10 @@
       "weight": "Peso médio: 2,5 kg",
       "price": 182.5,
       "image": "assets/products/bolo-nozes.jpg",
-      "description": "Massa chiffon, strogonoff de nozes, brigadeiro Galak e cobertura de chantininho de doce de leite e granulé branco."
+      "description": "Massa chiffon, strogonoff de nozes, brigadeiro Galak e cobertura de chantininho de doce de leite e granulé branco.",
+      "gallery": [
+        "assets/products/bolo-nozes-1.jpg"
+      ]
     },
     {
       "id": 2,
