@@ -156,22 +156,3 @@ footer .soon{color:inherit;opacity:.8}
   .reveal .product-card,.reveal .product-card .product-image{opacity:1;transform:none;scale:1}
 }
 
-/* Foto ampliada (lightbox) */
-img.product-image{cursor:zoom-in}
-img.product-image:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-.lightbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
-  background:rgba(42,8,20,0);transition:background 400ms ease,backdrop-filter 400ms ease}
-.lightbox[hidden]{display:none}
-.lightbox.open{background:rgba(42,8,20,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.lightbox figure{margin:0;display:grid;gap:16px;justify-items:center}
-.lightbox img{display:block;width:min(86vw,68vh,560px);aspect-ratio:1/1;object-fit:cover;border-radius:28px;
-  border:5px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.45);cursor:zoom-out;will-change:transform}
-.lightbox figcaption{text-align:center;color:#F6DCD1;opacity:0;transform:translateY(10px);transition:opacity 300ms ease,transform 300ms ease}
-.lightbox.open figcaption{opacity:1;transform:none;transition-delay:250ms}
-.lightbox figcaption strong{display:block;font:700 clamp(24px,4vw,32px)/1.1 "Playfair Display",Georgia,serif}
-.lightbox figcaption span{font-weight:600;font-size:18px}
-.lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
-  background:rgba(255,255,255,.92);color:#7A1230;font-size:26px;line-height:1;opacity:0;transition:opacity 300ms ease,transform 200ms ease}
-.lightbox.open .lb-close{opacity:1}
-.lb-close:hover{transform:scale(1.08)}
-.lb-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
