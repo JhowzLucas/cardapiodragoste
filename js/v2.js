@@ -14,15 +14,19 @@
   const row = p => `
     <li class="row" data-card>
       ${photo(p)}
-      <div class="ribbon">
-        <h2><span data-name>${esc(p.name)}</span>${p.weight ? ` <small>${esc(p.weight)}</small>` : ""}</h2>
-        <p class="price" data-price>${brl.format(p.price)}</p>
-        <button class="more" type="button" aria-expanded="false" aria-controls="v2det-${p.id}" id="v2btn-${p.id}">
-          <span>Ver mais</span>
-          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="acc" id="v2det-${p.id}" role="region" aria-labelledby="v2btn-${p.id}" inert>
-          <div class="acc-inner">${details(p)}</div>
+      <div class="body">
+        <div class="ribbon">
+          <h2><span data-name>${esc(p.name)}</span>${p.weight ? ` <small>${esc(p.weight)}</small>` : ""}</h2>
+          <p class="price" data-price>${brl.format(p.price)}</p>
+        </div>
+        <div class="tab">
+          <button class="more" type="button" aria-expanded="false" aria-controls="v2det-${p.id}" id="v2btn-${p.id}">
+            <span>Ver detalhes</span>
+            <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="acc" id="v2det-${p.id}" role="region" aria-labelledby="v2btn-${p.id}" inert>
+            <div class="acc-inner">${details(p)}</div>
+          </div>
         </div>
       </div>
       <span class="star">${star}</span>
