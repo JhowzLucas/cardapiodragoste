@@ -36,7 +36,10 @@
       "weight": "Peso médio: 2,5 kg",
       "price": 170,
       "image": "assets/products/bolo-morango.jpg",
-      "description": "Massa chiffon, brigadeiro branco aerado, morangos e creme belga. Cobertura de chantininho, morangos e docinhos de leite ninho."
+      "description": "Massa chiffon, brigadeiro branco aerado, morangos e creme belga. Cobertura de chantininho, morangos e docinhos de leite ninho.",
+      "gallery": [
+        "assets/products/bolo-morango-1.jpg"
+      ]
     },
     {
       "id": 3,
