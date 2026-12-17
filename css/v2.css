@@ -145,3 +145,7 @@ footer p{margin:8px 0}
 .more[aria-expanded=true]{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tab:has(.more[aria-expanded=true]){cursor:pointer}
 .acc.open .acc-inner > *{margin:0;padding:12px 0 16px}
+.top .notice{max-width:34em;margin:16px auto 0;font-size:12.5px;line-height:1.55;color:#F6DCD1}
+.top .notice p{margin:0 0 8px;opacity:.88}
+.top .notice p:last-child{margin-bottom:0}
+.top .notice strong{color:#fff}

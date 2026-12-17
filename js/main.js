@@ -7,6 +7,7 @@
   const S = data.site || {};
   if (S.titleSmall || S.titleBig) document.querySelector(".hero h1").textContent = [S.titleSmall, S.titleBig].filter(Boolean).join(" ");
   if (S.subtitle !== undefined) document.querySelector(".hero p").textContent = S.subtitle;
+  renderNotice(S.notice, document.querySelector(".hero p"));
   if (S.footerTitle) document.querySelector("footer h2").textContent = S.footerTitle;
 
   const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });

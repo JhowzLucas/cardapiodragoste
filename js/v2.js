@@ -8,6 +8,7 @@
   if (S.titleSmall) document.querySelector(".script").textContent = S.titleSmall;
   if (S.titleBig) document.querySelector(".big").firstChild.textContent = S.titleBig;
   if (S.footerTitle) document.querySelector("footer h2").textContent = S.footerTitle;
+  renderNotice(S.notice, document.querySelector(".top h1"));
 
   const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

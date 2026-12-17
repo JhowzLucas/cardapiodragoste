@@ -13,6 +13,7 @@ function validate(c) {
   for (const k of ["titleSmall", "titleBig", "subtitle", "footerTitle"]) if (site[k] !== undefined && !str(site[k], 120)) return `Texto "${k}" inválido.`;
   for (const k of ["primary", "accent", "background", "cardV1", "ribbonV2"]) if (theme[k] !== undefined && !HEX.test(theme[k])) return `Cor "${k}" inválida.`;
   for (const k of ["fontTitle", "fontBody"]) if (theme[k] !== undefined && !str(theme[k], 40)) return `Fonte "${k}" inválida.`;
+  if (site.notice !== undefined && !str(site.notice, 2000)) return "Avisos do topo muito longos.";
   if (contact.whatsapp && !/^\d{10,15}$/.test(contact.whatsapp)) return "WhatsApp deve ter só números, com 55 e DDD.";
   if (contact.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(contact.instagram)) return "Instagram inválido (sem @).";
   if (contact.message && !str(contact.message, 200)) return "Mensagem do WhatsApp muito longa.";

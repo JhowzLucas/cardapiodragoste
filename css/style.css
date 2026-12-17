@@ -27,6 +27,9 @@ h1,h2{font-family:var(--ft);margin:0;line-height:1.05}
 .hero img{width:clamp(110px,28vw,150px);height:auto;display:block;margin:0 auto}
 .hero h1{font-size:clamp(30px,6vw,42px);font-weight:700;margin-top:14px}
 .hero p{margin:6px auto 0;max-width:30em;font-size:15px;opacity:.9}
+.hero .notice{max-width:36em;margin:14px auto 0;font-size:12.5px;line-height:1.55}
+.hero .notice p{font-size:inherit;margin:0 auto 8px;opacity:.85}
+.hero .notice p:last-child{margin-bottom:0}
 .spark{position:absolute;fill:var(--band-ink);opacity:.55}
 
 /* Lista */

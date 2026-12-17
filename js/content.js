@@ -39,3 +39,14 @@ async function loadContent(page) {
   applyTheme(data.theme, page);
   return data;
 }
+
+/* Avisos abaixo do título: parágrafos separados por linha em branco; linha terminada em ":" fica em negrito. */
+function renderNotice(text, after) {
+  if (!text || !after) return;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const box = document.createElement("div");
+  box.className = "notice";
+  box.innerHTML = text.trim().split(/\n\s*\n/).map(par =>
+    "<p>" + par.split("\n").map(l => l.trim().endsWith(":") ? `<strong>${esc(l.trim())}</strong>` : esc(l.trim())).join("<br>") + "</p>").join("");
+  after.after(box);
+}
