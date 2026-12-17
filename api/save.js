@@ -15,6 +15,7 @@ function validate(c) {
   for (const k of ["fontTitle", "fontBody"]) if (theme[k] !== undefined && !str(theme[k], 40)) return `Fonte "${k}" inválida.`;
   if (contact.whatsapp && !/^\d{10,15}$/.test(contact.whatsapp)) return "WhatsApp deve ter só números, com 55 e DDD.";
   if (contact.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(contact.instagram)) return "Instagram inválido (sem @).";
+  if (contact.message && !str(contact.message, 200)) return "Mensagem do WhatsApp muito longa.";
   if (contact.phone && !str(contact.phone, 40)) return "Telefone inválido.";
   if (contact.notes && (!Array.isArray(contact.notes) || contact.notes.some(n => !str(n, 200)))) return "Avisos inválidos.";
   if (products.length > 60) return "Produtos demais.";

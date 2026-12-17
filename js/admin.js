@@ -25,7 +25,7 @@
       const res = await fetch("/content.json?t=" + Date.now(), { cache: "no-store" });
       data = await res.json();
       data.theme = Object.assign({}, DEFAULT_THEME, data.theme);
-      data.contact = Object.assign({ whatsapp: "", phone: "", instagram: "", notes: [] }, data.contact);
+      data.contact = Object.assign({ whatsapp: "", message: "", phone: "", instagram: "", notes: [] }, data.contact);
       $("#loginForm").hidden = true; $("#editor").hidden = false; $("#savebar").hidden = false;
       fill(); renderProducts();
     } catch (err) {
