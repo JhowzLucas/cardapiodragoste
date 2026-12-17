@@ -156,3 +156,8 @@ footer .soon{color:inherit;opacity:.8}
   .reveal .product-card,.reveal .product-card .product-image{opacity:1;transform:none;scale:1}
 }
 
+
+/* Aberto: o "Ver detalhes" some e a aba mostra só a descrição */
+.toggle[aria-expanded=true]{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tab:has(.toggle[aria-expanded=true]){cursor:pointer}
+.accordion-content.open .accordion-inner > *{padding-top:14px}

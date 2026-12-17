@@ -51,11 +51,14 @@
   };
 
   list.addEventListener("click", e => {
-    const btn = e.target.closest(".toggle");
+    // com a descrição aberta, clicar em qualquer ponto da aba fecha
+    const btn = e.target.closest(".toggle") || e.target.closest(".tab")?.querySelector('.toggle[aria-expanded="true"]');
     if (!btn) return;
     const open = btn.getAttribute("aria-expanded") !== "true";
     list.querySelectorAll('.toggle[aria-expanded="true"]').forEach(b => b !== btn && setOpen(b, false));
     setOpen(btn, open);
+    if (open) btn.setAttribute("aria-label", "Fechar detalhes de " + btn.closest("[data-card]").querySelector("[data-name]").textContent);
+    else btn.removeAttribute("aria-label");
   });
 
   // Rodapé
