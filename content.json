@@ -76,6 +76,14 @@
       "price": 160,
       "image": "assets/products/bombom-morango.jpg",
       "description": "Morangos, brigadeiro de leite ninho aerado, brigadeiro gourmet, pedaços de brownie e geleia artesanal de morango."
+    },
+    {
+      "id": 8,
+      "name": "Pão de mel",
+      "weight": "",
+      "price": 13,
+      "image": "assets/products/pao-de-mel.jpg",
+      "description": "Pão de mel recheado com brigadeiro de doce de leite finalizado com decoração dourada. Acompanha caixinha presenteável."
     }
   ]
 }
