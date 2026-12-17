@@ -34,7 +34,7 @@ const products = [
   },
   {
     id: 7, name: "Guirlanda Kinder Bueno", weight: "", price: 159.00,
-    image: null,
+    image: "assets/products/guirlanda-kinder.jpg",
     description: "Base de brownie triplo chocolate, brigadeiro de leite ninho, Nutella, pedaços de Kinder Bueno White, brigadeiros boleados, morangos e laço decorativo."
   },
   {
