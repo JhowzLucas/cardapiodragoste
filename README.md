@@ -37,7 +37,7 @@ Variáveis de ambiente na Vercel (Settings → Environment Variables):
 | --- | --- |
 | `ADMIN_PASSWORD` | senha forte do painel |
 | `GITHUB_TOKEN` | token *fine-grained* só deste repositório, com permissão **Contents: Read and write** |
-| `GITHUB_REPO` | `JhowzLucas/cardapiodragoste` |
+| `GITHUB_REPO` | opcional (padrão `JhowzLucas/cardapiodragoste`) |
 | `GITHUB_BRANCH` | `main` |
 
 Nunca coloque a senha nem o token no código.

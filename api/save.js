@@ -30,7 +30,7 @@ function validate(c) {
 }
 
 async function gh(path, opts = {}) {
-  const repo = process.env.GITHUB_REPO;
+  const repo = process.env.GITHUB_REPO || "JhowzLucas/cardapiodragoste";
   const r = await fetch(`https://api.github.com/repos/${repo}${path}`, {
     ...opts,
     headers: {
@@ -50,7 +50,7 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
   const auth = await checkPassword(req.headers["x-admin-password"]);
   if (!auth.ok) return send(res, auth.status, { error: auth.error });
-  if (!process.env.GITHUB_TOKEN || !process.env.GITHUB_REPO) return send(res, 500, { error: "GITHUB_TOKEN ou GITHUB_REPO não configurados na Vercel." });
+  if (!process.env.GITHUB_TOKEN) return send(res, 500, { error: "GITHUB_TOKEN não configurado na Vercel." });
 
   let body;
   try { body = await readBody(req); } catch (e) { return send(res, 400, { error: e.message }); }
